@@ -1,0 +1,3 @@
+services: xrouter: image: xrouter-freepi:latest build: . ports: - "3000:3000" environment: - PORT=3000 - HOSTNAME=0.0.0.0 - DATA_DIR=/app/data - TRUST_PROXY=true - NODE_ENV=production volumes: - xrouter-data:/app/data restart: unless-stopped
+
+volumes: xrouter-data:
