@@ -1,3 +1,39 @@
-services: xrouter: image: xrouter-freepi:latest build: . ports: - "3000:3000" environment: - PORT=3000 - HOSTNAME=0.0.0.0 - DATA_DIR=/app/data - TRUST_PROXY=true - NODE_ENV=production volumes: - xrouter-data:/app/data restart: unless-stopped
+services:
+  # Go core — API proxy, model routing, OAuth
+  xrouter-core:
+    build:
+      context: .
+      dockerfile: Dockerfile.go
+    image: xrouter-core:latest
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - DATA_DIR=/data
+    volumes:
+      - xrouter-data:/data
+    restart: unless-stopped
 
-volumes: xrouter-data:
+  # Next.js dashboard — web UI, auth guard
+  xrouter-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: xrouter-freepi:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+      - DATA_DIR=/app/data
+      - TRUST_PROXY=true
+      - NODE_ENV=production
+      - XROUTER_CORE_URL=http://xrouter-core:8080
+    depends_on:
+      - xrouter-core
+    volumes:
+      - xrouter-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  xrouter-data:
