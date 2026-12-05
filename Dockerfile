@@ -15,6 +15,6 @@ ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
 ENV TRUST_PROXY=true
 
-EXPOSE3000
+EXPOSE 3000
 
 CMD ["node", "custom-server.js"]

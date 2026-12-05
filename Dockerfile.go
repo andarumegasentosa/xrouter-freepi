@@ -6,6 +6,6 @@ COPY bin/xrouter-linux-amd64 /xrouter
 ENV DATA_DIR=/data
 WORKDIR /app
 
-EXPOSE8080
+EXPOSE 8080
 
 ENTRYPOINT ["/xrouter"]
