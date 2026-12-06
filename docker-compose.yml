@@ -31,7 +31,8 @@ services:
       - XROUTER_CORE_URL=http://xrouter-core:8080
       # Container internal port stays 8080; host exposes 8081
     depends_on:
-      - xrouter-core
+      xrouter-core:
+        condition: service_healthy
     volumes:
       - xrouter-data:/app/data
     restart: unless-stopped

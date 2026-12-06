@@ -17,4 +17,8 @@ ENV TRUST_PROXY=true
 
 EXPOSE 3000
 
+# Liveness: node answers /api/health. 503 = auth guard fail-closed, process still alive.
+HEALTHCHECK --interval=30s --timeout=10s --start-period=20s --retries=3 \
+  CMD node -e 'const h=require("http");const r=h.get({host:"127.0.0.1",port:Number(process.env.PORT||3000),path:"/api/health",timeout:8000},res=>{process.exit([200,204,503].includes(res.statusCode)?0:1)});r.on("error",()=>process.exit(1));r.on("timeout",()=>{r.destroy();process.exit(1)})'
+
 CMD ["node", "custom-server.js"]
