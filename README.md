@@ -103,6 +103,7 @@ Health probe details:
 | `TRUST_PROXY` | `true` | Honor `X-Forwarded-For` behind proxy |
 | `NODE_ENV` | `production` | |
 | `NODE_OPTIONS` | `--expose-gc --max-old-space-size=512 --disable-warning=MODULE_TYPELESS_PACKAGE_JSON` | Set in the image; override only with cause |
+| `FREEPI_CLI_VERSION` | `0.6.28` | FreePI `x-client-version`; raise it when upstream's 426 names a higher minimum (the executor also self-lifts at runtime) |
 
 ## Smoke test
 
