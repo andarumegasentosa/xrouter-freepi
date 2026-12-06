@@ -1,6 +1,12 @@
-FROM node:20-alpine
+FROM node:24-bookworm-slim
 
 WORKDIR /app
+
+# fc-list/fonts: sharp renders SVG text for the voucher anti-abuse engine; without
+# fontconfig it logs "Cannot load default config file" and falls back to a degraded face.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends fontconfig \
+ && rm -rf /var/lib/apt/lists/*
 
 # Copy standalone build (already self-contained: src/, scripts/, node_modules/, .next/)
 COPY xrouter-standalone.tar.gz /tmp/
@@ -14,6 +20,7 @@ ENV NODE_ENV=production
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
 ENV TRUST_PROXY=true
+ENV NODE_OPTIONS="--expose-gc --max-old-space-size=512 --disable-warning=MODULE_TYPELESS_PACKAGE_JSON"
 
 EXPOSE 3000
 
